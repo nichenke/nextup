@@ -45,17 +45,17 @@ skill of that name will do, and `--slash-command` points the launch at a differe
 ## From a checkout
 
 ```sh
-bun bin/nextup.ts                       # show the pick, then ask before starting it
-bun bin/nextup.ts --limit 50            # consider 50 open tickets rather than the default 199
-bun bin/nextup.ts --json                # the selection, and what the run did about it, as JSON
-bun bin/nextup.ts --yes                 # start without asking, for an unattended run
-bun bin/nextup.ts --slash-command /triage   # start a triage session rather than an implementation
-bun bin/nextup.ts --print-command       # print the session command, starting nothing
-bun bin/nextup.ts gh:12                 # start this ticket instead, skipping the ranking
-bun bin/nextup.ts gh:12 --force         # start it past the blocked and claimed checks, loudly
-bun bin/nextup.ts gh:12 --base feature/phase-1     # cut its new branch from another branch
-bun bin/nextup.ts gh:12 --command 'phase-worker {ref}'   # run this in the workspace instead of claude
-bun bin/nextup.ts --help                # every flag
+bun scripts/nextup.ts                       # show the pick, then ask before starting it
+bun scripts/nextup.ts --limit 50            # consider 50 open tickets rather than the default 199
+bun scripts/nextup.ts --json                # the selection, and what the run did about it, as JSON
+bun scripts/nextup.ts --yes                 # start without asking, for an unattended run
+bun scripts/nextup.ts --slash-command /triage   # start a triage session rather than an implementation
+bun scripts/nextup.ts --print-command       # print the session command, starting nothing
+bun scripts/nextup.ts gh:12                 # start this ticket instead, skipping the ranking
+bun scripts/nextup.ts gh:12 --force         # start it past the blocked and claimed checks, loudly
+bun scripts/nextup.ts gh:12 --base feature/phase-1     # cut its new branch from another branch
+bun scripts/nextup.ts gh:12 --command 'phase-worker {ref}'   # run this in the workspace instead of claude
+bun scripts/nextup.ts --help                # every flag
 ```
 
 A Claude Code session has no controlling terminal for the gate below to ask on, which is why

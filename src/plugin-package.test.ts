@@ -76,14 +76,14 @@ describe("the repository ships an invokable plugin", () => {
 	// shipped once and made the skill unrunnable (issue 71). Prose is rewritten too, so the token cannot
 	// be written as documentation and a sentinel testing for it reads as tripped whenever it worked.
 	test("the entry point is reached through the token that gets substituted", () => {
-		expect(skill()).toContain('"${CLAUDE_PLUGIN_ROOT}/bin/nextup.ts"');
+		expect(skill()).toContain('"${CLAUDE_PLUGIN_ROOT}/scripts/nextup.ts"');
 		expect(skill()).not.toMatch(/\$\{CLAUDE_PLUGIN_ROOT[^}]/);
 	});
 
 	// Run rather than stat: a file that exists but does not parse is the same broken install as a
 	// missing one, and `existsSync` cannot tell them apart.
 	test("the entry point the command names runs", () => {
-		const help = spawnSync(["bun", join(root, "bin", "nextup.ts"), "--help"]);
+		const help = spawnSync(["bun", join(root, "scripts", "nextup.ts"), "--help"]);
 		expect(help.stderr.toString()).toBe("");
 		expect(help.exitCode).toBe(0);
 		expect(help.stdout.toString()).toContain("usage: nextup");
@@ -93,8 +93,8 @@ describe("the repository ships an invokable plugin", () => {
 	// third invocation anywhere in the file, fails here. ADR-0038 has why neither may ship.
 	test("the command ships two invocations: a preview that writes nothing and a start that names a ticket", () => {
 		expect(entryPointLines(skill())).toEqual([
-			'bun "${CLAUDE_PLUGIN_ROOT}/bin/nextup.ts" --print-command',
-			'bun "${CLAUDE_PLUGIN_ROOT}/bin/nextup.ts" <ticket> --yes',
+			'bun "${CLAUDE_PLUGIN_ROOT}/scripts/nextup.ts" --print-command',
+			'bun "${CLAUDE_PLUGIN_ROOT}/scripts/nextup.ts" <ticket> --yes',
 		]);
 	});
 
@@ -122,6 +122,12 @@ describe("what the plugin claims about itself", () => {
 		expect(existsSync(join(root, "commands"))).toBe(false);
 		expect(existsSync(join(root, "agents"))).toBe(false);
 		expect(readdirSync(join(root, "skills"))).toEqual(["nextup"]);
+	});
+
+	// claude.ai refuses to sync a plugin with a top-level bin/, while Claude Code installs the same
+	// plugin without complaint.
+	test("no top-level bin directory ships", () => {
+		expect(existsSync(join(root, "bin"))).toBe(false);
 	});
 
 	test("the description promises no tracker without an adapter", () => {
