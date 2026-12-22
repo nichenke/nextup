@@ -124,8 +124,8 @@ describe("what the plugin claims about itself", () => {
 		expect(readdirSync(join(root, "skills"))).toEqual(["nextup"]);
 	});
 
-	// claude.ai refuses to sync a plugin with a top-level bin/ and names no reason, while Claude Code
-	// installs the same plugin without complaint.
+	// claude.ai refuses to sync a plugin with a top-level bin/, while Claude Code installs the same
+	// plugin without complaint.
 	test("no top-level bin directory ships", () => {
 		expect(existsSync(join(root, "bin"))).toBe(false);
 	});
